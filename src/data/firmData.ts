@@ -102,7 +102,7 @@ export const CONTACT = {
   whatsappNumber: '919971759992',
   defaultWhatsAppMessage:
     'Hello Kuldeep & Associates, I would like to schedule a consultation regarding legal, corporate, or taxation services.',
-  email: 'contact@kuldeepassociates.in', // Placeholder — update with firm email
+  email: 'kuldeepassociates2012@gmail.com',
   /**
    * Optional webhook for direct form submission (Formspree / Google Sheets Apps Script).
    * Leave empty ('') to use direct mailto: fallback + instant WhatsApp dispatch.
