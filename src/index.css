@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-obsidian: #0B1120;
+    --color-alabaster: #F8FAFC;
+    --color-gold: #C5A059;
+    --color-ink: #0F172A;
+    --color-muted: #475569;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B1120;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(197, 160, 89, 0.35);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(197, 160, 89, 0.65);
+  }
+}
+
+@layer utilities {
+  /* Subtle architectural grain overlay */
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+
+  /* Delicate gold hairline divider */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(197, 160, 89, 0) 0%,
+      rgba(197, 160, 89, 0.65) 50%,
+      rgba(197, 160, 89, 0) 100%
+    );
+  }
+
+  .gold-rule-left {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(197, 160, 89, 0.85) 0%,
+      rgba(197, 160, 89, 0.15) 100%
+    );
+  }
+
+  /* Glassmorphism utilities */
+  .glass-dark {
+    background: rgba(11, 17, 32, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(197, 160, 89, 0.16);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  /* Architectural grid pattern for dark backgrounds */
+  .bg-grid-obsidian {
+    background-image:
+      linear-gradient(rgba(197, 160, 89, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(197, 160, 89, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Metallic gold text gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #E5CC94 0%, #C5A059 48%, #A6833E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Pause marquee on hover */
+  .marquee-track:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  /* Accessible focus ring */
+  .focus-gold:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-content {
+    animation: none !important;
+  }
+}

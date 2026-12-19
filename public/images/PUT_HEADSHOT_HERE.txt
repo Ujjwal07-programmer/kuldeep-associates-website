@@ -1,0 +1,7 @@
+Place Kuldeep Gupta's headshot portrait here as:
+  kuldeep-gupta.jpg
+
+Recommended aspect ratio: 4:5 (e.g., 800x1000 px or higher).
+Then set FOUNDER_PROFILE.portraitUrl in src/data/firmData.ts to:
+  '/images/kuldeep-gupta.jpg'
+
