@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Phone, X } from 'lucide-react';
 import { CONTACT, FIRM_INFO, NAV_LINKS, getWhatsAppUrl } from '../data/firmData';
@@ -6,6 +6,48 @@ import { CONTACT, FIRM_INFO, NAV_LINKS, getWhatsAppUrl } from '../data/firmData'
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const topBarRef = useRef<HTMLDivElement>(null);
+
+  const handleMobileNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+
+    const targetId = href.slice(1);
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+
+    // Unlock scroll synchronously before closing the drawer so mobile browsers
+    // do not ignore or suppress navigation while body overflow is hidden.
+    document.body.style.overflow = '';
+    setMobileOpen(false);
+
+    if (window.location.hash !== href) {
+      window.history.pushState(null, '', href);
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+    // Wait two frames so the unlocked overflow state is committed before scrolling.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!targetEl || targetId === 'top') {
+          window.scrollTo({ top: 0, behavior });
+          return;
+        }
+        // Measure only the top bar row (not the drawer) plus vertical header padding.
+        const barHeight = topBarRef.current?.offsetHeight ?? 44;
+        const headerOffset = barHeight + 24;
+        const targetTop =
+          targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior });
+      });
+    });
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -31,15 +73,23 @@ export const Navbar: React.FC = () => {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-gold/20 bg-obsidian/88 py-3 shadow-glass-dark backdrop-blur-xl'
-          : 'border-b border-white/[0.06] bg-obsidian/45 py-4 backdrop-blur-md'
+        mobileOpen
+          ? 'border-b border-gold/20 bg-obsidian py-3 shadow-glass-dark'
+          : scrolled
+            ? 'border-b border-gold/20 bg-obsidian/95 py-3 shadow-glass-dark backdrop-blur-xl'
+            : 'border-b border-white/[0.06] bg-obsidian/45 py-4 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div
+        ref={topBarRef}
+        className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
+      >
         {/* Monogram & Firm Name */}
         <a
           href="#top"
+          onClick={(e) => {
+            if (mobileOpen) handleMobileNavClick(e, '#top');
+          }}
           className="focus-gold group flex items-center gap-3.5 rounded-sm"
           aria-label={`${FIRM_INFO.name} — Back to top`}
         >
@@ -114,7 +164,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-gold/15 bg-obsidian/98 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-gold/15 bg-obsidian lg:hidden"
           >
             <nav
               aria-label="Mobile navigation"
@@ -124,7 +174,7 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleMobileNavClick(e, item.href)}
                   className="border-b border-white/[0.07] py-3.5 text-base font-medium text-slate-200 transition-colors hover:text-gold-light"
                 >
                   {item.label}
@@ -133,7 +183,7 @@ export const Navbar: React.FC = () => {
               <div className="mt-6 flex flex-col gap-3">
                 <a
                   href="#contact"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleMobileNavClick(e, '#contact')}
                   className="inline-flex w-full items-center justify-center rounded-sm bg-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian"
                 >
                   Book Consultation

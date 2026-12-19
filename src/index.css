@@ -19,6 +19,11 @@
 
   body {
     overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 76px;
   }
 
   h1, h2, h3, .font-editorial {
